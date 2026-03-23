@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CBDC: An Analytical Framework</title>
 <meta name="description" content="An analytical breakdown of Central Bank Digital Currencies — what they are, why governments are building them, and what the structural implications are.">
-<meta property="og:title" content="CBDC: An Analytical Framework">
-<meta property="og:description" content="CBDC looks like a payments upgrade. Structurally, it's something else entirely.">
-<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -43,6 +40,140 @@
     opacity: 0.4;
   }
 
+  /* ── LANGUAGE GATE ── */
+  #lang-gate {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 24px;
+  }
+
+  .gate-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .gate-title span {
+    display: block;
+    font-size: 0.42em;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+  }
+
+  .lang-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lang-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 52px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.3s, background 0.25s, box-shadow 0.3s;
+    min-width: 190px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lang-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(200,169,110,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--accent);
+    background: #16131f;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .lang-btn:hover::before { opacity: 1; }
+
+  .lang-btn .flag { font-size: 3.2rem; line-height: 1; }
+
+  .lang-btn .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .lang-btn .lang-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .gate-fade-out { animation: fadeOut 0.45s ease forwards; }
+
+  @keyframes fadeOut {
+    to { opacity: 0; pointer-events: none; }
+  }
+
+  /* ── LANG SWITCHER ── */
+  #lang-switcher {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 200;
+    display: none;
+    gap: 8px;
+    align-items: center;
+  }
+  #lang-switcher.visible { display: flex; }
+
+  .switch-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .switch-btn.active { border-color: var(--accent); color: var(--accent); }
+  .switch-btn:hover { border-color: var(--accent2); color: var(--text); }
+
+  /* ── PROGRESS ── */
   #progress {
     position: fixed;
     top: 0; left: 0;
@@ -50,8 +181,11 @@
     background: linear-gradient(90deg, var(--accent), var(--accent2));
     width: 0%;
     z-index: 100;
-    transition: width 0.1s linear;
   }
+
+  /* ── CONTENT ── */
+  #content { display: none; }
+  #content.visible { display: block; }
 
   .container {
     max-width: 760px;
@@ -66,10 +200,7 @@
     transform: translateY(20px);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
   .tag {
     font-family: 'DM Mono', monospace;
@@ -82,13 +213,7 @@
     align-items: center;
     gap: 10px;
   }
-  .tag::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-  }
+  .tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
 
   h1 {
     font-family: 'Playfair Display', serif;
@@ -96,14 +221,9 @@
     font-weight: 900;
     line-height: 1.15;
     margin-bottom: 12px;
-    letter-spacing: -0.01em;
   }
 
-  .subtitle {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 56px;
-  }
+  .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 56px; }
 
   .tldr {
     background: linear-gradient(135deg, #1a1428 0%, #0f1420 100%);
@@ -117,165 +237,126 @@
   }
   .tldr::after {
     content: 'TL;DR';
-    position: absolute;
-    top: 14px;
-    right: 20px;
+    position: absolute; top: 14px; right: 20px;
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    opacity: 0.6;
+    font-size: 10px; letter-spacing: 0.18em;
+    color: var(--accent); opacity: 0.6;
   }
   .tldr-headline {
     font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: #fff;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 14px; color: #fff;
   }
-  .tldr p {
-    font-size: 15px;
-    color: #c5c2d8;
-    margin-bottom: 10px;
-  }
+  .tldr p { font-size: 15px; color: #c5c2d8; margin-bottom: 10px; }
   .tldr p:last-child { margin-bottom: 0; }
 
   .nav-dots {
-    position: fixed;
-    right: 24px;
-    top: 50%;
+    position: fixed; right: 24px; top: 50%;
     transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 50;
+    display: flex; flex-direction: column; gap: 10px; z-index: 50;
   }
   .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--border);
-    cursor: pointer;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border); cursor: pointer;
     transition: background 0.3s, transform 0.3s;
   }
-  .dot.active {
-    background: var(--accent);
-    transform: scale(1.5);
-  }
+  .dot.active { background: var(--accent); transform: scale(1.5); }
   @media (max-width: 900px) { .nav-dots { display: none; } }
 
   .section { margin-bottom: 64px; }
 
   .section-label {
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    opacity: 0.8;
+    font-size: 10px; letter-spacing: 0.22em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 14px; opacity: 0.8;
   }
 
   h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 18px;
-    line-height: 1.3;
+    font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 18px; line-height: 1.3;
   }
 
-  p {
-    font-size: 15px;
-    color: #c5c2d8;
-    margin-bottom: 14px;
-  }
+  p { font-size: 15px; color: #c5c2d8; margin-bottom: 14px; }
 
   .takeaways { display: grid; gap: 10px; margin-top: 10px; }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 18px 22px;
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 14px;
-    align-items: start;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 18px 22px;
+    display: grid; grid-template-columns: 28px 1fr;
+    gap: 14px; align-items: start;
     transition: border-color 0.25s, transform 0.25s;
   }
-  .card:hover {
-    border-color: var(--accent2);
-    transform: translateX(4px);
-  }
-
-  .card-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    padding-top: 3px;
-  }
-
-  .card-text {
-    font-size: 14.5px;
-    color: #d0cde6;
-    line-height: 1.6;
-  }
+  .card:hover { border-color: var(--accent2); transform: translateX(4px); }
+  .card-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); padding-top: 3px; }
+  .card-text { font-size: 14.5px; color: #d0cde6; line-height: 1.6; }
   .card-text strong { color: #fff; font-weight: 500; }
 
   .pullquote {
     border-left: 3px solid var(--accent);
-    padding: 4px 0 4px 24px;
-    margin: 24px 0;
+    padding: 4px 0 4px 24px; margin: 24px 0;
     font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: #e8e4f4;
-    line-height: 1.6;
+    font-size: 1.1rem; font-style: italic;
+    color: #e8e4f4; line-height: 1.6;
   }
 
   .oneliner {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border);
     border-top: 3px solid var(--danger);
-    border-radius: 6px;
-    padding: 32px;
-    margin-top: 64px;
-    text-align: center;
+    border-radius: 6px; padding: 32px; margin-top: 64px; text-align: center;
   }
   .oneliner .label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--danger);
-    text-transform: uppercase;
-    margin-bottom: 16px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.2em; color: var(--danger);
+    text-transform: uppercase; margin-bottom: 16px;
   }
   .oneliner .line {
     font-family: 'Playfair Display', serif;
     font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-    font-weight: 700;
-    line-height: 1.45;
-    color: #fff;
+    font-weight: 700; line-height: 1.45; color: #fff;
   }
 
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 56px 0;
-  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
 
   .footer {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 72px;
-    letter-spacing: 0.05em;
-    line-height: 2;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); text-align: center;
+    margin-top: 72px; letter-spacing: 0.05em; line-height: 2;
   }
+
+  .lang-en, .lang-id { display: none; }
 </style>
 </head>
 <body>
+
+<!-- ── LANGUAGE GATE ── -->
+<div id="lang-gate">
+  <div class="gate-eyebrow">Pilih Bahasa &nbsp;·&nbsp; Choose Language</div>
+  <div class="gate-title">
+    CBDC
+    <span>Kerangka Analitis &nbsp;·&nbsp; Analytical Framework</span>
+  </div>
+  <div class="lang-buttons">
+    <button class="lang-btn" onclick="selectLang('id')">
+      <span class="flag">🇮🇩</span>
+      <span class="lang-name">Bahasa Indonesia</span>
+      <span class="lang-sub">Versi Utama</span>
+    </button>
+    <button class="lang-btn" onclick="selectLang('en')">
+      <span class="flag">🇬🇧</span>
+      <span class="lang-name">English</span>
+      <span class="lang-sub">Full Version</span>
+    </button>
+  </div>
+</div>
+
+<!-- ── SWITCHER ── -->
+<div id="lang-switcher">
+  <button class="switch-btn" id="btn-id" onclick="switchLang('id')">🇮🇩 ID</button>
+  <button class="switch-btn" id="btn-en" onclick="switchLang('en')">🇬🇧 EN</button>
+</div>
 
 <div id="progress"></div>
 
@@ -287,7 +368,91 @@
   <div class="dot" onclick="scrollToSection(4)"></div>
 </nav>
 
+<div id="content">
 <div class="container">
+
+<!-- ══════════════════════ INDONESIAN ══════════════════════ -->
+<div class="lang-id">
+
+  <div class="reveal tag">Arsitektur Moneter · Kerangka Analitis</div>
+  <h1 class="reveal">CBDC: Apa yang Sebenarnya Sedang Dibangun Pemerintah</h1>
+  <p class="reveal subtitle">Analisis struktural terhadap Mata Uang Digital Bank Sentral — insentifnya, arsitekturnya, dan implikasi sistemiknya.</p>
+
+  <div class="tldr reveal">
+    <div class="tldr-headline">Ini bukan cerita tentang sistem pembayaran. Ini cerita tentang arsitektur kekuasaan.</div>
+    <p>CBDC terlihat seperti modernisasi uang. Secara struktural, ini merupakan pergeseran mendasar tentang siapa yang mengendalikan kondisi di mana uang bisa dipegang dan dibelanjakan.</p>
+    <p>Negara-negara yang mengimplementasinya secara reaktif sedang membuat kesalahan strategis. Pertanyaan utamanya bukan apakah mata uang digital itu berguna — melainkan siapa yang menentukan aturannya, dan apa yang terjadi ketika aturan itu berubah.</p>
+  </div>
+
+  <div class="section reveal" data-section="1">
+    <div class="section-label">01 · Rasionalitas Strategis</div>
+    <h2>CBDC hanya rasional jika kamu yang mengekspor infrastrukturnya</h2>
+    <p>Sebagian besar negara membangun CBDC secara reaktif — didorong oleh rasa takut tertinggal, bukan oleh tujuan strategis yang jelas. Ini adalah kesalahan analitis pertama.</p>
+    <div class="pullquote">"Mengimpor rel CBDC milik orang lain sama saja dengan mengalihdayakan kedaulatan moneter."</div>
+    <p>Amerika Serikat adalah contoh peringatan yang paling instruktif. Hegemoni dolar dibangun di atas gesekan — pengecualian SWIFT sebagai senjata geopolitik, opasitas perbankan koresponden, akses terkontrol ke sistem mata uang cadangan. CBDC ritel AS justru akan membuat rel USD lebih transparan dan dapat diprogram oleh aktor eksternal — secara struktural melemahkan keunggulan asimetris yang diberikan oleh dominasi dolar.</p>
+    <p>e-CNY China adalah pengecualian analitis — satu-satunya contoh CBDC yang dirancang dengan logika ekspor yang nyata. Dibangun untuk menawarkan infrastruktur bypass SWIFT kepada mitra yang terkena sanksi, menominasikan aliran Belt and Road dalam RMB, dan memperluas pengaruh moneter tanpa proyeksi militer.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" data-section="2">
+    <div class="section-label">02 · Dua Model Ekonomi</div>
+    <h2>Nilai Distribusi vs Nilai Tambah — kerangka yang menjelaskan segalanya</h2>
+    <p><strong style="color:#fff;">Ekonomi Nilai Distribusi (China):</strong> Negara mengarahkan alokasi modal. Nilai didistribusikan ulang melalui sistem, bukan diciptakan olehnya. Kredit adalah instrumen politik. CBDC adalah komponen struktural penting dalam model ini — memperketat kemampuan negara untuk mengendalikan ke mana uang mengalir dan siapa yang bisa memegangnya.</p>
+    <p><strong style="color:#fff;">Ekonomi Nilai Tambah (Barat):</strong> Modal dialokasikan oleh pasar menuju imbal hasil yang diperkirakan. Penciptaan nilai terjadi melalui inovasi, kekayaan intelektual, dan layanan. Kegagalan terlihat dan terkoreksi sendiri melalui sinyal harga. CBDC secara arsitektur berlebihan di sini — dan menimbulkan risiko politik tanpa manfaat struktural.</p>
+    <p>Observasi struktural kritis: Model distribusi China <em style="color:#e8e4f4;">membutuhkan</em> kontrol negara atas aliran uang. Tetapi model ini membawa mode kegagalan yang semakin parah — secara sistematis menekan sinyal harga yang seharusnya memicu koreksi diri. Kesalahan alokasi terakumulasi diam-diam sampai tidak bisa lagi.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" data-section="3">
+    <div class="section-label">03 · Masalah Nilai Kerja</div>
+    <h2>Ketika negara mencetak uang untuk mempertahankan optics ketenagakerjaan, pemegang produktif membayar pajak tersembunyi</h2>
+    <p>Uang berfungsi sebagai klaim atas tenaga kerja masa lalu — output produktif yang tersimpan, dapat ditukar dengan output masa depan yang setara. Ketika pemerintah menciptakan lapangan kerja tanpa kontribusi produktif bersih dan mengkompensasinya dengan mata uang, upah tersebut masuk ke peredaran seolah didukung oleh aktivitas produktif nyata. Daya beli semua pemegang yang ada terdilusi secara proporsional.</p>
+    <p>Ini adalah pembusukan struktural yang tertanam dalam optics "semua orang punya kerja, ekonomi tumbuh." PDB mengukur aktivitas ekonomi — bukan nilai dari apa yang dihasilkan aktivitas tersebut. Kontrol modal berfungsi sebagai wadah tekanan dalam sistem ini — tidak menyelesaikan tekanan yang mendasarinya, hanya menentukan kapan pelepasannya terjadi.</p>
+    <div class="pullquote">"Kontrol modal adalah tutup panci presto. Bukan yang memperbaiki tekanannya — hanya yang menentukan kapan dan di mana pelepasannya terjadi."</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" data-section="4">
+    <div class="section-label">04 · Mekanisme Kedaluwarsa</div>
+    <h2>Uang terprogram dengan syarat bukan uang — itu adalah instrumen kebijakan</h2>
+    <p>Ketika saldo mata uang bisa kedaluwarsa jika tidak dibelanjakan, dibatasi pada kategori pengeluaran yang disetujui, dibekukan, atau dihapus — pemegangnya tidak memegang output produktif yang tersimpan. Mereka memegang izin sementara yang dikeluarkan oleh negara.</p>
+    <div class="takeaways">
+      <div class="card"><div class="card-num">01</div><div class="card-text"><strong>Inflasi</strong> sudah mengikis nilai riil tenaga kerja yang tersimpan dari waktu ke waktu</div></div>
+      <div class="card"><div class="card-num">02</div><div class="card-text"><strong>Mekanisme kedaluwarsa</strong> memberlakukan batas waktu keras pada output produktif yang terakumulasi</div></div>
+      <div class="card"><div class="card-num">03</div><div class="card-text"><strong>Kecepatan paksa</strong> mengharuskan partisipasi wajib dalam aktivitas ekonomi yang disanksi negara</div></div>
+      <div class="card"><div class="card-num">04</div><div class="card-text"><strong>Kemampuan hapus administratif</strong> menghilangkan fondasi hak properti yang membuat insentif meritokratis menjadi mungkin</div></div>
+    </div>
+    <p style="margin-top:18px;">Konsekuensi struktural: jika nilai yang terakumulasi dapat dikedaluwarsakan, dibatasi, atau dihapus oleh keputusan administratif, aktor rasional akan mengoptimalkan keselarasan politik daripada output produktif. Meritokrasi sebagai arsitektur insentif mensyaratkan bahwa nilai kerja bersifat tahan lama dan portabel — CBDC dengan kondisi yang dapat diprogram memutus hubungan itu.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section reveal" data-section="5">
+    <div class="section-label">05 · Implikasi Yang Lebih Luas</div>
+    <h2>Crypto bukan ancamannya. Pintu keluarnya yang jadi ancaman.</h2>
+    <p>Ancaman struktural nyata yang ditimbulkan cryptocurrency terhadap sistem moneter negara bukan volatilitas, bukan spekulasi, dan bukan pencucian uang. Melainkan kemungkinan penyimpanan nilai yang ada sepenuhnya di luar rel yang dikendalikan negara.</p>
+    <p>Para regulator memahami ini dengan tepat. Responsnya bukan melarang protokolnya — melainkan mengendalikan on/off ramp fiat. Selama sewa, makanan, dan kewajiban pajak didenominasikan dalam fiat, mata uang yang menjaga privasi tetap menjadi loop tertutup — berguna untuk beberapa transaksi, tetapi bukan pintu keluar yang layak dari sistem.</p>
+    <p>CBDC adalah penyelesaian arsitektur dari respons tersebut: sistem moneter di mana semua saldo terlihat, semua transaksi tercatat, semua kondisi dapat diprogram, dan tidak ada pintu keluar yang dirancang ada. Tujuan kebijakan bukan efisiensi moneter. Ini adalah penghapusan optionalitas moneter bagi pemegang.</p>
+    <div class="pullquote">"Orang-orang yang merancang sistem ini tidak bingung tentang apa yang mereka bangun. Kontrol adalah produknya. Stabilitas moneter adalah pemasarannya."</div>
+  </div>
+
+  <div class="oneliner reveal">
+    <div class="label">Kesimpulan Struktural</div>
+    <div class="line">Pemerintah takut dengan uang yang tidak bisa mereka pantau, sehingga mereka membangun uang yang bisa mereka program, batasi, dan kedaluwarsakan — pertanyaan arsitekturalnya bukan apakah mata uang digital berguna, tetapi siapa yang menentukan aturannya dan apakah masih ada pintu keluar yang mungkin.</div>
+  </div>
+
+  <div class="footer reveal">
+    Kerangka analitis · Hanya untuk tujuan edukasi<br>
+    Tidak ada saran keuangan, hukum, atau investasi yang dinyatakan atau tersirat
+  </div>
+
+</div><!-- /lang-id -->
+
+<!-- ══════════════════════ ENGLISH ══════════════════════ -->
+<div class="lang-en">
 
   <div class="reveal tag">Monetary Architecture · Analytical Framework</div>
   <h1 class="reveal">CBDC: What Governments Are Actually Building</h1>
@@ -295,83 +460,65 @@
 
   <div class="tldr reveal">
     <div class="tldr-headline">This is not a payments story. It's an architecture story.</div>
-    <p>Central Bank Digital Currencies look like a modernization of money. Structurally, they represent a fundamental shift in who controls the conditions under which money can be held and spent. The countries implementing them reactively are making a strategic error. The one country where it is internally coherent is already showing the failure modes of the model it depends on.</p>
-    <p>The core question is not whether digital currency is useful. It's who encodes the rules — and what happens when those rules change.</p>
+    <p>Central Bank Digital Currencies look like a modernization of money. Structurally, they represent a fundamental shift in who controls the conditions under which money can be held and spent.</p>
+    <p>The countries implementing them reactively are making a strategic error. The core question is not whether digital currency is useful — it's who encodes the rules, and what happens when those rules change.</p>
   </div>
 
-  <!-- Section 1 -->
   <div class="section reveal" data-section="1">
     <div class="section-label">01 · Strategic Rationality</div>
     <h2>CBDC is only rational if you are exporting the infrastructure</h2>
     <p>Most nations are implementing CBDCs reactively — driven by fear of exclusion from an emerging monetary order rather than by a clear strategic objective. This is the first analytical error.</p>
     <div class="pullquote">"Importing someone else's CBDC rails is outsourcing monetary sovereignty."</div>
-    <p>The United States is the most instructive cautionary case. Dollar hegemony is built on friction — SWIFT exclusion as a geopolitical weapon, correspondent banking opacity, controlled access to the reserve currency system. A retail US CBDC would render USD rails more transparent and programmable by external actors. It structurally undermines the asymmetric advantage that dollar dominance provides.</p>
-    <p>China's e-CNY is the analytical outlier — and the only example of a CBDC designed with a genuine export logic. It is built to offer SWIFT-bypass infrastructure to sanctioned partners, denominate Belt & Road flows in RMB, and extend monetary influence without military projection. It uses CBDC to project power rather than share risk.</p>
+    <p>The United States is the most instructive cautionary case. Dollar hegemony is built on friction — SWIFT exclusion as a geopolitical weapon, correspondent banking opacity, controlled access to the reserve currency system. A retail US CBDC would render USD rails more transparent and programmable by external actors — structurally undermining the asymmetric advantage that dollar dominance provides.</p>
+    <p>China's e-CNY is the analytical outlier — the only example of a CBDC designed with a genuine export logic. Built to offer SWIFT-bypass infrastructure to sanctioned partners, denominate Belt & Road flows in RMB, and extend monetary influence without military projection.</p>
   </div>
 
   <hr class="divider">
 
-  <!-- Section 2 -->
   <div class="section reveal" data-section="2">
     <div class="section-label">02 · Two Economic Models</div>
     <h2>Distribution Value vs Added Value — the frame that explains the divergence</h2>
-    <p><strong style="color:#fff;">Distribution Value Economy:</strong> The state directs capital allocation. Value is redistributed through the system rather than created by it. Credit is a political instrument. Legitimacy derives from material delivery. CBDC is load-bearing in this model — it tightens the state's ability to control where money flows and who can hold it.</p>
-    <p><strong style="color:#fff;">Added Value Economy:</strong> Capital is allocated by markets toward perceived returns. Value creation happens through innovation, intellectual property, and services. Failure is visible and self-correcting through price signals. CBDC is architecturally redundant here — functional private rails already exist — and introduces political risk without structural benefit.</p>
-    <p>The critical structural observation: China's distribution model <em style="color:#e8e4f4;">requires</em> state control of money flows to maintain internal coherence. But the model carries a compounding failure mode — it systematically suppresses the price signals that would otherwise trigger self-correction. Misallocation accumulates silently until it cannot.</p>
+    <p><strong style="color:#fff;">Distribution Value Economy:</strong> The state directs capital allocation. Value is redistributed through the system rather than created by it. Credit is a political instrument. CBDC is load-bearing in this model — it tightens the state's ability to control where money flows and who can hold it.</p>
+    <p><strong style="color:#fff;">Added Value Economy:</strong> Capital is allocated by markets toward perceived returns. Value creation happens through innovation, intellectual property, and services. Failure is visible and self-correcting through price signals. CBDC is architecturally redundant here and introduces political risk without structural benefit.</p>
+    <p>The critical structural observation: China's distribution model <em style="color:#e8e4f4;">requires</em> state control of money flows to maintain internal coherence. But the model carries a compounding failure mode — it suppresses the price signals that would trigger self-correction. Misallocation accumulates silently until it cannot.</p>
   </div>
 
   <hr class="divider">
 
-  <!-- Section 3 -->
   <div class="section reveal" data-section="3">
     <div class="section-label">03 · The Work Value Problem</div>
     <h2>When states print to sustain employment optics, productive holders pay a hidden tax</h2>
     <p>Money functions as a claim on past labor — stored productive output, exchangeable for equivalent future output. When a government creates employment with zero net productive contribution and compensates it with currency, those wages enter circulation as if backed by real productive activity. The purchasing power of all existing holders dilutes proportionally.</p>
-    <p>This is the structural rot embedded in "everyone has work, economy is growing" optics. GDP measures economic activity — not the value of what that activity produces. Capital controls function as the pressure vessel in this system. They do not resolve the underlying pressure. They determine the timing and form of its eventual release.</p>
+    <p>This is the structural rot embedded in "everyone has work, economy is growing" optics. GDP measures economic activity — not the value of what that activity produces. Capital controls function as the pressure vessel in this system — they don't resolve the underlying pressure, they determine when and where it releases.</p>
     <div class="pullquote">"The capital controls are the lid on the pressure cooker. They don't fix the pressure — they determine when and where the release happens."</div>
   </div>
 
   <hr class="divider">
 
-  <!-- Section 4 -->
   <div class="section reveal" data-section="4">
     <div class="section-label">04 · The Expiry Mechanism</div>
     <h2>Programmable money with conditions is not money — it is a policy instrument</h2>
-    <p>When a currency balance can expire if unspent, be restricted to approved spending categories, be frozen, or be deleted — the holder is not holding stored productive output. They are holding a time-limited, conditionally valid permission slip issued by the state.</p>
+    <p>When a currency balance can expire if unspent, be restricted to approved spending categories, be frozen, or be deleted — the holder is not holding stored productive output. They are holding a time-limited permission slip issued by the state.</p>
     <div class="takeaways">
-      <div class="card">
-        <div class="card-num">01</div>
-        <div class="card-text"><strong>Inflation</strong> already erodes the real value of stored labor over time</div>
-      </div>
-      <div class="card">
-        <div class="card-num">02</div>
-        <div class="card-text"><strong>Expiry mechanisms</strong> impose a hard deadline on accumulated productive output</div>
-      </div>
-      <div class="card">
-        <div class="card-num">03</div>
-        <div class="card-text"><strong>Forced velocity</strong> requires mandatory participation in state-sanctioned economic activity</div>
-      </div>
-      <div class="card">
-        <div class="card-num">04</div>
-        <div class="card-text"><strong>Administrative deletability</strong> removes the property rights foundation that makes meritocratic incentives possible</div>
-      </div>
+      <div class="card"><div class="card-num">01</div><div class="card-text"><strong>Inflation</strong> already erodes the real value of stored labor over time</div></div>
+      <div class="card"><div class="card-num">02</div><div class="card-text"><strong>Expiry mechanisms</strong> impose a hard deadline on accumulated productive output</div></div>
+      <div class="card"><div class="card-num">03</div><div class="card-text"><strong>Forced velocity</strong> requires mandatory participation in state-sanctioned economic activity</div></div>
+      <div class="card"><div class="card-num">04</div><div class="card-text"><strong>Administrative deletability</strong> removes the property rights foundation that makes meritocratic incentives possible</div></div>
     </div>
     <p style="margin-top:18px;">The structural consequence: if accumulated value can be expired, restricted, or erased by administrative decision, rational actors will optimize for political alignment rather than productive output. Meritocracy as an incentive architecture requires that work value be durable and portable. CBDC with programmable conditions severs that link.</p>
   </div>
 
   <hr class="divider">
 
-  <!-- Section 5 -->
   <div class="section reveal" data-section="5">
     <div class="section-label">05 · The Broader Implication</div>
     <h2>Crypto wasn't the threat. The exit was.</h2>
-    <p>The genuine structural threat that cryptocurrencies posed to state monetary systems was not volatility, not speculation, and not money laundering. It was the possibility of a store of value that existed outside state-controlled rails entirely.</p>
-    <p>Regulators understood this precisely. The response was not to ban the protocols — it was to control the fiat on/off ramps. As long as rent, food, and tax obligations are denominated in fiat, privacy-preserving currencies remain a closed loop useful for some transactions, but not a viable exit from the system.</p>
+    <p>The genuine structural threat that cryptocurrencies posed to state monetary systems was not volatility, not speculation, and not money laundering. It was the possibility of a store of value that existed entirely outside state-controlled rails.</p>
+    <p>Regulators understood this precisely. The response was not to ban the protocols — it was to control the fiat on/off ramps. As long as rent, food, and tax obligations are denominated in fiat, privacy-preserving currencies remain a closed loop — useful for some transactions, but not a viable exit from the system.</p>
     <p>CBDC is the architectural completion of that response: a monetary system where all balances are visible, all transactions are logged, all conditions are programmable, and no exit exists by design. The policy goal is not monetary efficiency. It is the elimination of monetary optionality for holders.</p>
     <div class="pullquote">"The people who designed these systems are not confused about what they are building. Control is the product. Monetary stability is the marketing."</div>
   </div>
 
-  <!-- One-liner -->
   <div class="oneliner reveal">
     <div class="label">The Structural Conclusion</div>
     <div class="line">Governments fear money they cannot observe, so they are building money they can program, restrict, and expire — the architectural question is not whether digital currency is useful, but who encodes the rules and whether any exit remains possible.</div>
@@ -382,44 +529,73 @@
     No financial, legal, or investment advice is expressed or implied
   </div>
 
-</div>
+</div><!-- /lang-en -->
+
+</div><!-- /container -->
+</div><!-- /content -->
 
 <script>
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    document.getElementById('progress').style.width = (scrollTop / docHeight * 100) + '%';
-  });
+  let currentLang = null;
 
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
-  const sections = document.querySelectorAll('[data-section]');
-  const dots = document.querySelectorAll('.dot');
-
-  function scrollToSection(i) {
-    if (i === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
-    else sections[i - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function selectLang(lang) {
+    const gate = document.getElementById('lang-gate');
+    gate.classList.add('gate-fade-out');
+    setTimeout(() => {
+      gate.style.display = 'none';
+      activateLang(lang);
+      document.getElementById('content').classList.add('visible');
+      document.getElementById('lang-switcher').classList.add('visible');
+      triggerReveals();
+    }, 420);
   }
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    let active = 0;
-    sections.forEach((s, i) => { if (scrollY >= s.offsetTop - 200) active = i + 1; });
-    dots.forEach((d, i) => d.classList.toggle('active', i === active));
-  });
+  function switchLang(lang) {
+    if (lang === currentLang) return;
+    activateLang(lang);
+    window.scrollTo({ top: 0 });
+    setTimeout(triggerReveals, 80);
+  }
 
-  setTimeout(() => {
-    reveals.forEach(el => {
+  function activateLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-en, .lang-id').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.lang-' + lang).forEach(el => el.style.display = 'block');
+    document.querySelectorAll('.reveal').forEach(el => el.classList.remove('visible'));
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+  }
+
+  function triggerReveals() {
+    document.querySelectorAll('.reveal').forEach(el => {
       if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
     });
-  }, 100);
-</script>
+  }
 
+  // Intersection observer for scroll reveals
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+
+    // Nav dots
+    if (!currentLang) return;
+    const sections = document.querySelectorAll('.lang-' + currentLang + ' [data-section]');
+    let active = 0;
+    sections.forEach((s, i) => { if (window.scrollY >= s.offsetTop - 200) active = i + 1; });
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === active));
+  });
+
+  // Nav dot scroll
+  function scrollToSection(i) {
+    if (i === 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const sections = document.querySelectorAll('.lang-' + currentLang + ' [data-section]');
+    sections[i - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
 </html>
