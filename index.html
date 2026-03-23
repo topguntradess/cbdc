@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBDC: What Governments Are Actually Building</title>
+<meta name="description" content="CBDC looks like a payments upgrade. It's actually the state's architectural response to crypto — programmable money that can expire, be tracked, and be turned off.">
+<meta property="og:title" content="CBDC: What Governments Are Actually Building">
+<meta property="og:description" content="Governments aren't building better money. They're building better control.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #c8a96e;
+    --accent2: #7c6fcd;
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --danger: #e05c5c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Progress bar */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Fade-in animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 56px;
+  }
+
+  /* TL;DR */
+  .tldr {
+    background: linear-gradient(135deg, #1a1428 0%, #0f1420 100%);
+    border: 1px solid var(--accent2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tldr::after {
+    content: 'TL;DR';
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+  .tldr-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .tldr p {
+    font-size: 15px;
+    color: #c5c2d8;
+    margin-bottom: 10px;
+  }
+  .tldr p:last-child { margin-bottom: 0; }
+
+  /* Nav dots */
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 50;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active {
+    background: var(--accent);
+    transform: scale(1.5);
+  }
+  @media (max-width: 900px) { .nav-dots { display: none; } }
+
+  /* Section */
+  .section {
+    margin-bottom: 64px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 15px;
+    color: #c5c2d8;
+    margin-bottom: 14px;
+  }
+
+  .takeaways {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    align-items: start;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .card:hover {
+    border-color: var(--accent2);
+    transform: translateX(4px);
+  }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .card-text {
+    font-size: 14.5px;
+    color: #d0cde6;
+    line-height: 1.6;
+  }
+  .card-text strong { color: #fff; font-weight: 500; }
+
+  .pullquote {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 24px;
+    margin: 24px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #e8e4f4;
+    line-height: 1.6;
+  }
+
+  .oneliner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--danger);
+    border-radius: 6px;
+    padding: 32px;
+    margin-top: 64px;
+    text-align: center;
+  }
+  .oneliner .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--danger);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .oneliner .line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0;
+  }
+
+  .footer {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 72px;
+    letter-spacing: 0.05em;
+    line-height: 2;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="nav-dots">
+  <div class="dot active" onclick="scrollToSection(0)" title="Intro"></div>
+  <div class="dot" onclick="scrollToSection(1)" title="Why Most Countries Are Wrong"></div>
+  <div class="dot" onclick="scrollToSection(2)" title="Two Economic Models"></div>
+  <div class="dot" onclick="scrollToSection(3)" title="Work Value Problem"></div>
+  <div class="dot" onclick="scrollToSection(4)" title="CBDC Expiry"></div>
+  <div class="dot" onclick="scrollToSection(5)" title="What To Do"></div>
+</nav>
+
+<div class="container">
+
+  <div class="reveal tag">Monetary Architecture · Deep Dive</div>
+
+  <h1 class="reveal">CBDC: What Governments Are Actually Building</h1>
+  <p class="reveal subtitle">A conversation thread on digital currency, state control, and what it means for your money.</p>
+
+  <div class="tldr reveal">
+    <div class="tldr-headline">Governments aren't building better money. They're building better control.</div>
+    <p>CBDC (Central Bank Digital Currency) looks like a payments upgrade. It's actually the state's architectural response to crypto — programmable money that can expire, be tracked, and be turned off. The countries doing it reactively are the dumb ones. China is the only one where it makes internal sense, but their model is already rotting from within.</p>
+    <p>For you personally: the question isn't whether this is scary. It's whether all your stored work value sits inside one system someone else controls.</p>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section reveal" data-section="1">
+    <div class="section-label">01 · Why Most Countries Are Getting It Wrong</div>
+    <h2>CBDC is only rational if you're exporting the infrastructure</h2>
+    <p>Most countries are building CBDCs reactively — afraid of being left out. That's a trap. You don't build monetary rails without a strategic objective.</p>
+    <div class="pullquote">"Importing someone else's CBDC rails is just outsourcing your monetary sovereignty."</div>
+    <p>The US is the clearest cautionary case. Dollar hegemony runs on friction — SWIFT exclusion, correspondent banking opacity, controlled access. A US retail CBDC would make USD rails more transparent and programmable by adversaries. It undermines the very thing that makes the dollar powerful.</p>
+    <p>China's digital yuan (e-CNY) is the exception — genuinely strategic. It's designed to export monetary infrastructure, bypass SWIFT for sanctioned partners, and denominate Belt & Road flows in RMB. The one country using CBDC to project power rather than share risk.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 2 -->
+  <div class="section reveal" data-section="2">
+    <div class="section-label">02 · The Two Economic Models</div>
+    <h2>Distribution Value vs Added Value — the frame that explains everything</h2>
+    <p><strong style="color:#fff;">Distribution Value Economy (China):</strong> The state decides where capital flows. Value is redistributed, not created. Credit is a political tool. Legitimacy comes from material delivery to citizens. CBDC fits perfectly here — it tightens the loop on where money can go and who can hold it.</p>
+    <p><strong style="color:#fff;">Added Value Economy (West):</strong> Markets allocate capital to perceived returns. Value is created through innovation, IP, services. Failure is visible and self-correcting. CBDC is architecturally redundant here — private rails already work — and politically dangerous.</p>
+    <p>The critical insight: China's distribution model requires state control of money flows to function. Their CBDC isn't sinister — it's load-bearing. But the model has a built-in failure mode: it suppresses the price signals that would trigger self-correction, so misallocation compounds silently until it can't.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 3 -->
+  <div class="section reveal" data-section="3">
+    <div class="section-label">03 · The Work Value Problem</div>
+    <h2>When the state prints to fake employment, your real work pays the hidden tax</h2>
+    <p>Money is supposed to be a claim on past work — stored labor, exchangeable for future labor. When governments create jobs with zero productive output and pay people for them, those wages circulate as if backed by real work. Everyone else's purchasing power dilutes.</p>
+    <p>This is the core rot in China's "everyone has work, economy is booming" optic. GDP counts the activity, not the value created. Capital controls are the lid on the pressure cooker — they don't fix the pressure, they just determine when and where the release happens.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 4 -->
+  <div class="section reveal" data-section="4">
+    <div class="section-label">04 · Why CBDC Expiry Is The Real Threat</div>
+    <h2>Money with an expiry date is not money. It's a behavior modification tool.</h2>
+    <p>If your CBDC balance expires if unspent, or can only be used for approved purchases, or can be frozen or deleted — you're not holding stored labor. You're holding a time-limited permission slip from the state.</p>
+    <div class="takeaways">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-text"><strong>Inflation</strong> already erodes stored work value over time</div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-text"><strong>CBDC expiry</strong> puts a hard deadline on what you've earned</div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-text"><strong>Forced velocity</strong> means forced participation — you must spend within their system</div>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <div class="card-text"><strong>Deletability</strong> collapses meritocracy at the root — work output can be zeroed by administrative decision</div>
+      </div>
+    </div>
+    <p style="margin-top:18px;">The philosophical break: if accumulated work value can be expired, blocked, or deleted, there's no incentive architecture for genuine productivity. You optimize for political alignment, not value creation.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 5 -->
+  <div class="section reveal" data-section="5">
+    <div class="section-label">05 · What To Actually Do About It</div>
+    <h2>Not doom. Just basic portfolio logic applied to monetary exposure.</h2>
+    <p>The question to ask yourself — and your friends: <em style="color:#e8e4f4;">"If your bank account got frozen tomorrow, what do you have?"</em></p>
+    <p>Most people have nothing outside the system they're worried about.</p>
+    <div class="takeaways">
+      <div class="card">
+        <div class="card-num">L1</div>
+        <div class="card-text"><strong>Basic:</strong> 3–6 months expenses in a second currency or gold</div>
+      </div>
+      <div class="card">
+        <div class="card-num">L2</div>
+        <div class="card-text"><strong>Intermediate:</strong> An income-producing asset — property, dividend stock, small business</div>
+      </div>
+      <div class="card">
+        <div class="card-num">L3</div>
+        <div class="card-text"><strong>Advanced:</strong> Multiple streams across geographies and asset classes</div>
+      </div>
+    </div>
+    <div class="pullquote" style="margin-top:24px;">"I'm not saying the system collapses tomorrow. I'm saying the system has always eventually repriced. The people who were okay were the ones who weren't 100% inside it."</div>
+  </div>
+
+  <!-- One-liner -->
+  <div class="oneliner reveal">
+    <div class="label">The One-Line Takeaway</div>
+    <div class="line">Governments fear money they can't see, so they're building money they can program, expire, and delete — the defense isn't paranoia, it's just not keeping all your work value in one place they control.</div>
+  </div>
+
+  <div class="footer reveal">
+    Conversation thread · Analytical deep dive<br>Not financial advice · Share freely
+  </div>
+
+</div>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav dots
+  const sections = document.querySelectorAll('[data-section]');
+  const dots = document.querySelectorAll('.dot');
+
+  const sectionOffsets = [];
+  function updateOffsets() {
+    sectionOffsets.length = 0;
+    sections.forEach(s => sectionOffsets.push(s.offsetTop - 200));
+  }
+  updateOffsets();
+  window.addEventListener('resize', updateOffsets);
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    let active = 0;
+    sectionOffsets.forEach((offset, i) => {
+      if (scrollY >= offset) active = i + 1;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  });
+
+  function scrollToSection(i) {
+    if (i === 0) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      sections[i - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Trigger visible for initial elements
+  setTimeout(() => {
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }, 100);
+</script>
+
+</body>
+</html>
