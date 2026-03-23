@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CBDC: What Governments Are Actually Building</title>
-<meta name="description" content="CBDC looks like a payments upgrade. It's actually the state's architectural response to crypto — programmable money that can expire, be tracked, and be turned off.">
-<meta property="og:title" content="CBDC: What Governments Are Actually Building">
-<meta property="og:description" content="Governments aren't building better money. They're building better control.">
+<title>CBDC: An Analytical Framework</title>
+<meta name="description" content="An analytical breakdown of Central Bank Digital Currencies — what they are, why governments are building them, and what the structural implications are.">
+<meta property="og:title" content="CBDC: An Analytical Framework">
+<meta property="og:description" content="CBDC looks like a payments upgrade. Structurally, it's something else entirely.">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -44,7 +43,6 @@
     opacity: 0.4;
   }
 
-  /* Progress bar */
   #progress {
     position: fixed;
     top: 0; left: 0;
@@ -63,7 +61,6 @@
     z-index: 1;
   }
 
-  /* Fade-in animations */
   .reveal {
     opacity: 0;
     transform: translateY(20px);
@@ -108,7 +105,6 @@
     margin-bottom: 56px;
   }
 
-  /* TL;DR */
   .tldr {
     background: linear-gradient(135deg, #1a1428 0%, #0f1420 100%);
     border: 1px solid var(--accent2);
@@ -144,7 +140,6 @@
   }
   .tldr p:last-child { margin-bottom: 0; }
 
-  /* Nav dots */
   .nav-dots {
     position: fixed;
     right: 24px;
@@ -169,10 +164,7 @@
   }
   @media (max-width: 900px) { .nav-dots { display: none; } }
 
-  /* Section */
-  .section {
-    margin-bottom: 64px;
-  }
+  .section { margin-bottom: 64px; }
 
   .section-label {
     font-family: 'DM Mono', monospace;
@@ -198,11 +190,7 @@
     margin-bottom: 14px;
   }
 
-  .takeaways {
-    display: grid;
-    gap: 10px;
-    margin-top: 10px;
-  }
+  .takeaways { display: grid; gap: 10px; margin-top: 10px; }
 
   .card {
     background: var(--surface);
@@ -214,7 +202,6 @@
     gap: 14px;
     align-items: start;
     transition: border-color 0.25s, transform 0.25s;
-    cursor: default;
   }
   .card:hover {
     border-color: var(--accent2);
@@ -293,46 +280,44 @@
 <div id="progress"></div>
 
 <nav class="nav-dots">
-  <div class="dot active" onclick="scrollToSection(0)" title="Intro"></div>
-  <div class="dot" onclick="scrollToSection(1)" title="Why Most Countries Are Wrong"></div>
-  <div class="dot" onclick="scrollToSection(2)" title="Two Economic Models"></div>
-  <div class="dot" onclick="scrollToSection(3)" title="Work Value Problem"></div>
-  <div class="dot" onclick="scrollToSection(4)" title="CBDC Expiry"></div>
-  <div class="dot" onclick="scrollToSection(5)" title="What To Do"></div>
+  <div class="dot active" onclick="scrollToSection(0)"></div>
+  <div class="dot" onclick="scrollToSection(1)"></div>
+  <div class="dot" onclick="scrollToSection(2)"></div>
+  <div class="dot" onclick="scrollToSection(3)"></div>
+  <div class="dot" onclick="scrollToSection(4)"></div>
 </nav>
 
 <div class="container">
 
-  <div class="reveal tag">Monetary Architecture · Deep Dive</div>
-
+  <div class="reveal tag">Monetary Architecture · Analytical Framework</div>
   <h1 class="reveal">CBDC: What Governments Are Actually Building</h1>
-  <p class="reveal subtitle">A conversation thread on digital currency, state control, and what it means for your money.</p>
+  <p class="reveal subtitle">A structural analysis of Central Bank Digital Currencies — the incentives, the architecture, and the systemic implications.</p>
 
   <div class="tldr reveal">
-    <div class="tldr-headline">Governments aren't building better money. They're building better control.</div>
-    <p>CBDC (Central Bank Digital Currency) looks like a payments upgrade. It's actually the state's architectural response to crypto — programmable money that can expire, be tracked, and be turned off. The countries doing it reactively are the dumb ones. China is the only one where it makes internal sense, but their model is already rotting from within.</p>
-    <p>For you personally: the question isn't whether this is scary. It's whether all your stored work value sits inside one system someone else controls.</p>
+    <div class="tldr-headline">This is not a payments story. It's an architecture story.</div>
+    <p>Central Bank Digital Currencies look like a modernization of money. Structurally, they represent a fundamental shift in who controls the conditions under which money can be held and spent. The countries implementing them reactively are making a strategic error. The one country where it is internally coherent is already showing the failure modes of the model it depends on.</p>
+    <p>The core question is not whether digital currency is useful. It's who encodes the rules — and what happens when those rules change.</p>
   </div>
 
   <!-- Section 1 -->
   <div class="section reveal" data-section="1">
-    <div class="section-label">01 · Why Most Countries Are Getting It Wrong</div>
-    <h2>CBDC is only rational if you're exporting the infrastructure</h2>
-    <p>Most countries are building CBDCs reactively — afraid of being left out. That's a trap. You don't build monetary rails without a strategic objective.</p>
-    <div class="pullquote">"Importing someone else's CBDC rails is just outsourcing your monetary sovereignty."</div>
-    <p>The US is the clearest cautionary case. Dollar hegemony runs on friction — SWIFT exclusion, correspondent banking opacity, controlled access. A US retail CBDC would make USD rails more transparent and programmable by adversaries. It undermines the very thing that makes the dollar powerful.</p>
-    <p>China's digital yuan (e-CNY) is the exception — genuinely strategic. It's designed to export monetary infrastructure, bypass SWIFT for sanctioned partners, and denominate Belt & Road flows in RMB. The one country using CBDC to project power rather than share risk.</p>
+    <div class="section-label">01 · Strategic Rationality</div>
+    <h2>CBDC is only rational if you are exporting the infrastructure</h2>
+    <p>Most nations are implementing CBDCs reactively — driven by fear of exclusion from an emerging monetary order rather than by a clear strategic objective. This is the first analytical error.</p>
+    <div class="pullquote">"Importing someone else's CBDC rails is outsourcing monetary sovereignty."</div>
+    <p>The United States is the most instructive cautionary case. Dollar hegemony is built on friction — SWIFT exclusion as a geopolitical weapon, correspondent banking opacity, controlled access to the reserve currency system. A retail US CBDC would render USD rails more transparent and programmable by external actors. It structurally undermines the asymmetric advantage that dollar dominance provides.</p>
+    <p>China's e-CNY is the analytical outlier — and the only example of a CBDC designed with a genuine export logic. It is built to offer SWIFT-bypass infrastructure to sanctioned partners, denominate Belt & Road flows in RMB, and extend monetary influence without military projection. It uses CBDC to project power rather than share risk.</p>
   </div>
 
   <hr class="divider">
 
   <!-- Section 2 -->
   <div class="section reveal" data-section="2">
-    <div class="section-label">02 · The Two Economic Models</div>
-    <h2>Distribution Value vs Added Value — the frame that explains everything</h2>
-    <p><strong style="color:#fff;">Distribution Value Economy (China):</strong> The state decides where capital flows. Value is redistributed, not created. Credit is a political tool. Legitimacy comes from material delivery to citizens. CBDC fits perfectly here — it tightens the loop on where money can go and who can hold it.</p>
-    <p><strong style="color:#fff;">Added Value Economy (West):</strong> Markets allocate capital to perceived returns. Value is created through innovation, IP, services. Failure is visible and self-correcting. CBDC is architecturally redundant here — private rails already work — and politically dangerous.</p>
-    <p>The critical insight: China's distribution model requires state control of money flows to function. Their CBDC isn't sinister — it's load-bearing. But the model has a built-in failure mode: it suppresses the price signals that would trigger self-correction, so misallocation compounds silently until it can't.</p>
+    <div class="section-label">02 · Two Economic Models</div>
+    <h2>Distribution Value vs Added Value — the frame that explains the divergence</h2>
+    <p><strong style="color:#fff;">Distribution Value Economy:</strong> The state directs capital allocation. Value is redistributed through the system rather than created by it. Credit is a political instrument. Legitimacy derives from material delivery. CBDC is load-bearing in this model — it tightens the state's ability to control where money flows and who can hold it.</p>
+    <p><strong style="color:#fff;">Added Value Economy:</strong> Capital is allocated by markets toward perceived returns. Value creation happens through innovation, intellectual property, and services. Failure is visible and self-correcting through price signals. CBDC is architecturally redundant here — functional private rails already exist — and introduces political risk without structural benefit.</p>
+    <p>The critical structural observation: China's distribution model <em style="color:#e8e4f4;">requires</em> state control of money flows to maintain internal coherence. But the model carries a compounding failure mode — it systematically suppresses the price signals that would otherwise trigger self-correction. Misallocation accumulates silently until it cannot.</p>
   </div>
 
   <hr class="divider">
@@ -340,130 +325,98 @@
   <!-- Section 3 -->
   <div class="section reveal" data-section="3">
     <div class="section-label">03 · The Work Value Problem</div>
-    <h2>When the state prints to fake employment, your real work pays the hidden tax</h2>
-    <p>Money is supposed to be a claim on past work — stored labor, exchangeable for future labor. When governments create jobs with zero productive output and pay people for them, those wages circulate as if backed by real work. Everyone else's purchasing power dilutes.</p>
-    <p>This is the core rot in China's "everyone has work, economy is booming" optic. GDP counts the activity, not the value created. Capital controls are the lid on the pressure cooker — they don't fix the pressure, they just determine when and where the release happens.</p>
+    <h2>When states print to sustain employment optics, productive holders pay a hidden tax</h2>
+    <p>Money functions as a claim on past labor — stored productive output, exchangeable for equivalent future output. When a government creates employment with zero net productive contribution and compensates it with currency, those wages enter circulation as if backed by real productive activity. The purchasing power of all existing holders dilutes proportionally.</p>
+    <p>This is the structural rot embedded in "everyone has work, economy is growing" optics. GDP measures economic activity — not the value of what that activity produces. Capital controls function as the pressure vessel in this system. They do not resolve the underlying pressure. They determine the timing and form of its eventual release.</p>
+    <div class="pullquote">"The capital controls are the lid on the pressure cooker. They don't fix the pressure — they determine when and where the release happens."</div>
   </div>
 
   <hr class="divider">
 
   <!-- Section 4 -->
   <div class="section reveal" data-section="4">
-    <div class="section-label">04 · Why CBDC Expiry Is The Real Threat</div>
-    <h2>Money with an expiry date is not money. It's a behavior modification tool.</h2>
-    <p>If your CBDC balance expires if unspent, or can only be used for approved purchases, or can be frozen or deleted — you're not holding stored labor. You're holding a time-limited permission slip from the state.</p>
+    <div class="section-label">04 · The Expiry Mechanism</div>
+    <h2>Programmable money with conditions is not money — it is a policy instrument</h2>
+    <p>When a currency balance can expire if unspent, be restricted to approved spending categories, be frozen, or be deleted — the holder is not holding stored productive output. They are holding a time-limited, conditionally valid permission slip issued by the state.</p>
     <div class="takeaways">
       <div class="card">
         <div class="card-num">01</div>
-        <div class="card-text"><strong>Inflation</strong> already erodes stored work value over time</div>
+        <div class="card-text"><strong>Inflation</strong> already erodes the real value of stored labor over time</div>
       </div>
       <div class="card">
         <div class="card-num">02</div>
-        <div class="card-text"><strong>CBDC expiry</strong> puts a hard deadline on what you've earned</div>
+        <div class="card-text"><strong>Expiry mechanisms</strong> impose a hard deadline on accumulated productive output</div>
       </div>
       <div class="card">
         <div class="card-num">03</div>
-        <div class="card-text"><strong>Forced velocity</strong> means forced participation — you must spend within their system</div>
+        <div class="card-text"><strong>Forced velocity</strong> requires mandatory participation in state-sanctioned economic activity</div>
       </div>
       <div class="card">
         <div class="card-num">04</div>
-        <div class="card-text"><strong>Deletability</strong> collapses meritocracy at the root — work output can be zeroed by administrative decision</div>
+        <div class="card-text"><strong>Administrative deletability</strong> removes the property rights foundation that makes meritocratic incentives possible</div>
       </div>
     </div>
-    <p style="margin-top:18px;">The philosophical break: if accumulated work value can be expired, blocked, or deleted, there's no incentive architecture for genuine productivity. You optimize for political alignment, not value creation.</p>
+    <p style="margin-top:18px;">The structural consequence: if accumulated value can be expired, restricted, or erased by administrative decision, rational actors will optimize for political alignment rather than productive output. Meritocracy as an incentive architecture requires that work value be durable and portable. CBDC with programmable conditions severs that link.</p>
   </div>
 
   <hr class="divider">
 
   <!-- Section 5 -->
   <div class="section reveal" data-section="5">
-    <div class="section-label">05 · What To Actually Do About It</div>
-    <h2>Not doom. Just basic portfolio logic applied to monetary exposure.</h2>
-    <p>The question to ask yourself — and your friends: <em style="color:#e8e4f4;">"If your bank account got frozen tomorrow, what do you have?"</em></p>
-    <p>Most people have nothing outside the system they're worried about.</p>
-    <div class="takeaways">
-      <div class="card">
-        <div class="card-num">L1</div>
-        <div class="card-text"><strong>Basic:</strong> 3–6 months expenses in a second currency or gold</div>
-      </div>
-      <div class="card">
-        <div class="card-num">L2</div>
-        <div class="card-text"><strong>Intermediate:</strong> An income-producing asset — property, dividend stock, small business</div>
-      </div>
-      <div class="card">
-        <div class="card-num">L3</div>
-        <div class="card-text"><strong>Advanced:</strong> Multiple streams across geographies and asset classes</div>
-      </div>
-    </div>
-    <div class="pullquote" style="margin-top:24px;">"I'm not saying the system collapses tomorrow. I'm saying the system has always eventually repriced. The people who were okay were the ones who weren't 100% inside it."</div>
+    <div class="section-label">05 · The Broader Implication</div>
+    <h2>Crypto wasn't the threat. The exit was.</h2>
+    <p>The genuine structural threat that cryptocurrencies posed to state monetary systems was not volatility, not speculation, and not money laundering. It was the possibility of a store of value that existed outside state-controlled rails entirely.</p>
+    <p>Regulators understood this precisely. The response was not to ban the protocols — it was to control the fiat on/off ramps. As long as rent, food, and tax obligations are denominated in fiat, privacy-preserving currencies remain a closed loop useful for some transactions, but not a viable exit from the system.</p>
+    <p>CBDC is the architectural completion of that response: a monetary system where all balances are visible, all transactions are logged, all conditions are programmable, and no exit exists by design. The policy goal is not monetary efficiency. It is the elimination of monetary optionality for holders.</p>
+    <div class="pullquote">"The people who designed these systems are not confused about what they are building. Control is the product. Monetary stability is the marketing."</div>
   </div>
 
   <!-- One-liner -->
   <div class="oneliner reveal">
-    <div class="label">The One-Line Takeaway</div>
-    <div class="line">Governments fear money they can't see, so they're building money they can program, expire, and delete — the defense isn't paranoia, it's just not keeping all your work value in one place they control.</div>
+    <div class="label">The Structural Conclusion</div>
+    <div class="line">Governments fear money they cannot observe, so they are building money they can program, restrict, and expire — the architectural question is not whether digital currency is useful, but who encodes the rules and whether any exit remains possible.</div>
   </div>
 
   <div class="footer reveal">
-    Conversation thread · Analytical deep dive<br>Not financial advice · Share freely
+    Analytical framework · Educational purposes only<br>
+    No financial, legal, or investment advice is expressed or implied
   </div>
 
 </div>
 
 <script>
-  // Scroll progress
   window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
-    document.getElementById('progress').style.width = progress + '%';
+    document.getElementById('progress').style.width = (scrollTop / docHeight * 100) + '%';
   });
 
-  // Reveal on scroll
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // Nav dots
   const sections = document.querySelectorAll('[data-section]');
   const dots = document.querySelectorAll('.dot');
 
-  const sectionOffsets = [];
-  function updateOffsets() {
-    sectionOffsets.length = 0;
-    sections.forEach(s => sectionOffsets.push(s.offsetTop - 200));
+  function scrollToSection(i) {
+    if (i === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else sections[i - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  updateOffsets();
-  window.addEventListener('resize', updateOffsets);
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
     let active = 0;
-    sectionOffsets.forEach((offset, i) => {
-      if (scrollY >= offset) active = i + 1;
-    });
+    sections.forEach((s, i) => { if (scrollY >= s.offsetTop - 200) active = i + 1; });
     dots.forEach((d, i) => d.classList.toggle('active', i === active));
   });
 
-  function scrollToSection(i) {
-    if (i === 0) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      sections[i - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  // Trigger visible for initial elements
   setTimeout(() => {
     reveals.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) el.classList.add('visible');
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
     });
   }, 100);
 </script>
